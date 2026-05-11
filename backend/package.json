@@ -1,0 +1,18 @@
+{
+  "name": "podcast-to-epub-backend",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "node --test scripts/*.test.mjs",
+    "test:quota": "node --test scripts/quota_concurrency.test.mjs",
+    "quota:reset": "node scripts/reset-beta-quota.mjs"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "pg": "^8.13.1",
+    "zod": "^3.24.2"
+  }
+}

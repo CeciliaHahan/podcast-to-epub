@@ -1,0 +1,11 @@
+{
+  "samples": [
+    {
+      "id": "public:mini-roundtable",
+      "file": "mini-roundtable.txt",
+      "title": "Public Demo Roundtable",
+      "language": "zh-CN",
+      "notes": "Synthetic multi-speaker sample for public demos and quick local smoke checks."
+    }
+  ]
+}

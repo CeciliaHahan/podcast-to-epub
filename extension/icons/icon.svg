@@ -1,0 +1,10 @@
+<svg width="128" height="128" viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="128" height="128" rx="28" fill="#f5c518"/>
+  <!-- book outline -->
+  <path d="M34 92V42c0-4.4 3.6-8 8-8h44c4.4 0 8 3.6 8 8v50" stroke="#1a1a1a" stroke-width="5" stroke-linecap="round"/>
+  <line x1="30" y1="92" x2="98" y2="92" stroke="#1a1a1a" stroke-width="5" stroke-linecap="round"/>
+  <!-- microphone -->
+  <rect x="56" y="44" width="16" height="26" rx="8" stroke="#1a1a1a" stroke-width="4" fill="none"/>
+  <path d="M52 66c0 6.6 5.4 12 12 12s12-5.4 12-12" stroke="#1a1a1a" stroke-width="4" stroke-linecap="round" fill="none"/>
+  <line x1="64" y1="78" x2="64" y2="84" stroke="#1a1a1a" stroke-width="4" stroke-linecap="round"/>
+</svg>

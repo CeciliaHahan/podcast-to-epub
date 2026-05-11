@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "小宇宙电子书转换器",
+  "description": "把小宇宙播客逐字稿整理成电子书。",
+  "version": "0.1.3",
+  "minimum_chrome_version": "116",
+  "permissions": ["sidePanel", "storage", "unlimitedStorage", "downloads"],
+  "host_permissions": [
+    "https://www.xiaoyuzhoufm.com/*",
+    "https://backend-production-bada0.up.railway.app/*",
+    "https://openrouter.ai/*",
+    "https://api.openai.com/*"
+  ],
+  "icons": {
+    "16": "icons/icon-16.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "action": {
+    "default_title": "小宇宙电子书转换器",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "48": "icons/icon-48.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "side_panel": {
+    "default_path": "sidepanel/sidepanel.html"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "samples": [
+    {
+      "id": "edge:empty",
+      "file": "empty-transcript.txt",
+      "title": "Empty Transcript",
+      "language": "zh-CN"
+    },
+    {
+      "id": "edge:metadata-only",
+      "file": "metadata-only.txt",
+      "title": "Metadata Only",
+      "language": "zh-CN"
+    },
+    {
+      "id": "edge:mixed-speaker-labels",
+      "file": "mixed-speaker-labels.txt",
+      "title": "Mixed Speaker Labels",
+      "language": "zh-CN"
+    },
+    {
+      "id": "edge:speakerless-paragraphs",
+      "file": "speakerless-paragraphs.txt",
+      "title": "Speakerless Paragraphs",
+      "language": "zh-CN"
+    }
+  ]
+}

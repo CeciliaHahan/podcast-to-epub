@@ -1,0 +1,159 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Podcast to EPUB Quality Eval Result",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "run",
+    "deterministic_summary",
+    "sample_results",
+    "run_decision"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "ebook-quality-eval-v1"
+    },
+    "run": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "run_id",
+        "evaluated_at",
+        "sample_set_id",
+        "pipeline_revision",
+        "reviewer"
+      ],
+      "properties": {
+        "run_id": { "type": "string", "minLength": 1 },
+        "evaluated_at": { "type": "string", "minLength": 1 },
+        "sample_set_id": { "type": "string", "minLength": 1 },
+        "pipeline_revision": { "type": "string", "minLength": 1 },
+        "reviewer": { "type": "string", "minLength": 1 },
+        "baseline_reference": { "type": "string" },
+        "notes": { "type": "string" }
+      }
+    },
+    "deterministic_summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["overall_pass", "checks"],
+      "properties": {
+        "overall_pass": { "type": "boolean" },
+        "checks": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "pass", "notes"],
+            "properties": {
+              "id": { "type": "string", "minLength": 1 },
+              "pass": { "type": "boolean" },
+              "notes": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "sample_results": {
+      "type": "array",
+      "minItems": 5,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "sample_id",
+          "sample_type",
+          "deterministic_pass",
+          "rubric",
+          "comparison_to_baseline",
+          "decision",
+          "notes"
+        ],
+        "properties": {
+          "sample_id": { "type": "string", "minLength": 1 },
+          "sample_type": { "type": "string", "minLength": 1 },
+          "deterministic_pass": { "type": "boolean" },
+          "rubric": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "coverage",
+              "structure",
+              "speaker_fidelity",
+              "evidence_retention",
+              "quote_quality",
+              "material_utility"
+            ],
+            "properties": {
+              "coverage": { "$ref": "#/$defs/rubricScore" },
+              "structure": { "$ref": "#/$defs/rubricScore" },
+              "speaker_fidelity": { "$ref": "#/$defs/rubricScore" },
+              "evidence_retention": { "$ref": "#/$defs/rubricScore" },
+              "quote_quality": { "$ref": "#/$defs/rubricScore" },
+              "material_utility": { "$ref": "#/$defs/rubricScore" }
+            }
+          },
+          "comparison_to_baseline": {
+            "type": "string",
+            "enum": ["better", "same", "worse", "unknown"]
+          },
+          "decision": {
+            "type": "string",
+            "enum": [
+              "keep_as_is",
+              "needs_prompt_adjustment",
+              "needs_pipeline_adjustment",
+              "fails_quality_gate"
+            ]
+          },
+          "notes": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "priority_dimension_alerts": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 }
+          }
+        }
+      }
+    },
+    "run_decision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["overall_quality_status", "summary_notes"],
+      "properties": {
+        "overall_quality_status": {
+          "type": "string",
+          "enum": [
+            "pass",
+            "pass_with_warnings",
+            "needs_iteration",
+            "fail"
+          ]
+        },
+        "summary_notes": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "rubricScore": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["score", "notes"],
+      "properties": {
+        "score": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5
+        },
+        "notes": { "type": "string", "minLength": 1 }
+      }
+    }
+  }
+}

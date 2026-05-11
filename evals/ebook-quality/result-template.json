@@ -1,0 +1,52 @@
+{
+  "schema_version": "ebook-quality-eval-v1",
+  "run": {
+    "run_id": "replace-with-run-id",
+    "evaluated_at": "2026-05-11T00:00:00Z",
+    "sample_set_id": "ebook-quality-public-core-v1",
+    "pipeline_revision": "replace-with-commit-or-branch",
+    "reviewer": "replace-with-reviewer",
+    "baseline_reference": "none",
+    "notes": "Use this file as a starter template. Replace all placeholder text before saving a real result."
+  },
+  "deterministic_summary": {
+    "overall_pass": false,
+    "checks": [
+      {
+        "id": "epub_validity",
+        "pass": false,
+        "notes": "Replace with actual deterministic check result."
+      },
+      {
+        "id": "title_quality",
+        "pass": false,
+        "notes": "Replace with actual deterministic check result."
+      }
+    ]
+  },
+  "sample_results": [
+    {
+      "sample_id": "public:mini-roundtable",
+      "sample_type": "multi_speaker",
+      "deterministic_pass": false,
+      "rubric": {
+        "coverage": { "score": 3, "notes": "Replace." },
+        "structure": { "score": 3, "notes": "Replace." },
+        "speaker_fidelity": { "score": 3, "notes": "Replace." },
+        "evidence_retention": { "score": 3, "notes": "Replace." },
+        "quote_quality": { "score": 3, "notes": "Replace." },
+        "material_utility": { "score": 3, "notes": "Replace." }
+      },
+      "comparison_to_baseline": "unknown",
+      "decision": "needs_prompt_adjustment",
+      "notes": ["Replace with actual sample notes."],
+      "priority_dimension_alerts": []
+    }
+  ],
+  "run_decision": {
+    "overall_quality_status": "needs_iteration",
+    "summary_notes": [
+      "Replace with actual run-level summary."
+    ]
+  }
+}

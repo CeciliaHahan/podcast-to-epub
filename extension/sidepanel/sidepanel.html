@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>小宇宙电子书转换器</title>
+    <link rel="stylesheet" href="./sidepanel.css" />
+  </head>
+  <body>
+    <div class="bg-shape bg-shape-a"></div>
+    <div class="bg-shape bg-shape-b"></div>
+    
+    <main class="layout">
+      <header class="top-nav">
+        <div class="top-nav-brand">
+          <h1 id="app-title">小宇宙电子书转换器</h1>
+        </div>
+        <div class="top-nav-actions">
+          <div id="beta-quota-badge" class="beta-quota-badge" hidden>剩余免费转录点数 --</div>
+          <button id="open-history" class="icon-btn" aria-label="历史记录"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></button>
+          <button id="open-settings" class="icon-btn" aria-label="设置"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
+        </div>
+      </header>
+
+      <!-- VIEW 1: Input -->
+      <section id="view-input" class="input-view active-view">
+        <div class="panel-hero">
+          <p class="panel-hero-copy">帮助你更方便地将喜欢的播客存档成电子书，随时回来翻阅～</p>
+        </div>
+        <div class="composer">
+          <form id="transcript-form">
+            <section id="entry-mode-card" class="entry-mode-card" data-entry-mode="transcript_ready">
+              <div class="entry-mode-tabs" role="tablist" aria-label="开始方式">
+                <button id="entry-mode-tab-ready" type="button" class="entry-mode-tab active" data-entry-mode="transcript_ready" aria-pressed="true">我有逐字稿</button>
+                <button id="entry-mode-tab-helper" type="button" class="entry-mode-tab" data-entry-mode="transcript_missing" aria-pressed="false">我只有来源链接</button>
+              </div>
+              <p id="entry-mode-copy" class="entry-mode-copy">点击切换不同开始方式</p>
+              <div id="entry-mode-eyebrow" class="entry-mode-eyebrow" hidden></div>
+              <h2 id="entry-mode-title" hidden>我有逐字稿</h2>
+            </section>
+
+            <section id="workflow-content-card" class="workflow-content-card">
+              <div id="helper-flow-panel" class="helper-flow-panel" hidden>
+                <div id="helper-step-1-slot"></div>
+                <section class="workflow-step-card">
+                  <div id="helper-step-2-heading" class="workflow-step-heading">第 2 步：下载音频</div>
+                  <p id="download-audio-copy" class="workflow-step-copy">导入播客链接成功后，就可以下载音频文件。</p>
+                  <div class="workflow-step-actions">
+                    <button id="download-audio" type="button" class="ghost small">下载音频</button>
+                  </div>
+                </section>
+                <section class="workflow-step-card">
+                  <div id="helper-step-3-heading" class="workflow-step-heading">第 3 步：上传音频并转文字</div>
+                  <p id="helper-step-3-copy" class="workflow-step-copy">推荐平台（点击下列可直接跳转）</p>
+                  <div id="helper-tool-row" class="workflow-tool-row">
+                    <a class="helper-tool-button" href="https://www.qianwen.com/discover/audioread" target="_blank" rel="noreferrer">千问音视频速读</a>
+                    <a class="helper-tool-button" href="https://www.feishu.cn/product/minutes" target="_blank" rel="noreferrer">飞书妙记</a>
+                  </div>
+                </section>
+                <section class="workflow-step-card">
+                  <div id="helper-step-4-heading" class="workflow-step-heading">第 4 步：粘贴或上传逐字稿</div>
+                  <p id="helper-step-4-copy" class="workflow-step-copy">可以直接粘贴文字，也可以上传 .txt 逐字稿文档。</p>
+                  <div id="helper-step-4-transcript-slot"></div>
+                </section>
+              </div>
+
+              <div id="standard-source-slot">
+                <section id="source-link-card" class="workflow-step-card workflow-step-card-shared">
+                  <div id="source-link-title" class="workflow-step-heading">第 1 步：小宇宙链接（可选）</div>
+                  <p id="source-link-copy" class="workflow-step-copy">粘贴小宇宙单集链接，系统会自动导入来源信息，提高生成电子书质量</p>
+                  <div class="inline-action-row">
+                    <input id="episode-url" type="url" placeholder="粘贴小宇宙单集链接" />
+                    <button id="import-source" type="button" class="ghost" data-state="idle">导入链接</button>
+                  </div>
+                  <div id="source-import-feedback" class="feedback" aria-live="polite"></div>
+                </section>
+              </div>
+
+              <div id="standard-transcript-slot">
+                <label id="transcript-field">
+                  <div class="transcript-field-header">
+                    <span id="transcript-field-label">粘贴逐字稿</span>
+                    <div class="transcript-field-actions">
+                      <button id="upload-transcript" type="button" class="ghost small">上传逐字稿文档</button>
+                      <input id="upload-transcript-input" type="file" accept=".txt,text/plain" hidden />
+                    </div>
+                  </div>
+                  <textarea id="transcript-text" maxlength="80000" placeholder="粘贴完整逐字稿，或上传 .txt 逐字稿文档"></textarea>
+                  <div id="transcript-feedback" class="feedback" aria-live="polite"></div>
+                </label>
+              </div>
+
+              <details id="source-import-panel" class="details-card">
+                <summary id="source-import-summary">来源信息（自动填充）</summary>
+                <div class="details-body source-import-body">
+                  <input id="title" type="hidden" maxlength="300" />
+                  <label>
+                    <span id="source-title-label">来源标题</span>
+                    <input id="source-title" type="text" maxlength="300" placeholder="导入后自动填充" readonly aria-readonly="true" />
+                  </label>
+                  <label>
+                    <span id="canonical-url-label">小宇宙链接</span>
+                    <input id="canonical-episode-url" type="url" placeholder="导入后自动填充" readonly aria-readonly="true" />
+                  </label>
+                  <label>
+                    <span id="shownotes-label">节目说明</span>
+                    <textarea id="source-shownotes" maxlength="24000" placeholder="导入后自动填充" readonly aria-readonly="true"></textarea>
+                  </label>
+                  <label>
+                    <span id="audio-url-label">音频链接（若有）</span>
+                    <input id="source-audio-url" type="url" placeholder="导入后自动填充" readonly aria-readonly="true" />
+                  </label>
+                </div>
+              </details>
+
+              <div class="actions actions-single">
+                <button id="start-pipeline" type="submit" class="large">生成EPUB电子书</button>
+              </div>
+              <div id="input-error-box" class="error-box" hidden>
+                <div id="input-error-message" class="error-message"></div>
+                <div id="input-error-actions" class="error-actions"></div>
+              </div>
+            </section>
+          </form>
+        </div>
+      </section>
+
+      <!-- VIEW 2: Stepper Pipeline -->
+      <section id="view-pipeline" class="card pipeline hidden-view">
+        <div class="pipeline-header">
+          <div>
+            <h2 id="pipeline-title">生成进度</h2>
+          </div>
+          <button id="reset-pipeline" type="button" class="ghost small">返回修改</button>
+        </div>
+        <p class="pipeline-copy">电子书生成中，完成后可以直接下载。</p>
+
+        <div class="status-card">
+          <div class="status-grid">
+            <p><strong>状态：</strong> <span id="job-status">待命</span></p>
+            <p><strong>阶段：</strong> <span id="job-stage">-</span></p>
+            <p><strong>进度：</strong> <span id="job-progress">0%</span></p>
+          </div>
+          <div class="meter">
+            <div id="meter-fill"></div>
+          </div>
+        </div>
+
+        <div class="stepper">
+          <!-- Step 1 -->
+          <div class="step" id="step-notes" data-step-label="内容要点">
+            <div class="step-indicator">1</div>
+            <div class="step-content">
+              <div id="step-notes-title" class="step-title">整理内容要点</div>
+              <div class="step-status">等待中</div>
+            </div>
+          </div>
+          <!-- Step 2 -->
+          <div class="step" id="step-draft" data-step-label="电子书草稿">
+            <div class="step-indicator">2</div>
+            <div class="step-content">
+              <div id="step-draft-title" class="step-title">生成电子书草稿</div>
+              <div class="step-status">等待中</div>
+            </div>
+          </div>
+          <!-- Step 3 -->
+          <div class="step" id="step-epub" data-step-label="导出电子书">
+            <div class="step-indicator">3</div>
+            <div class="step-content">
+              <div id="step-epub-title" class="step-title">导出电子书</div>
+              <div class="step-status">等待中</div>
+            </div>
+            <div class="step-action" id="epub-download-container">
+              <!-- Download link will be inserted here -->
+            </div>
+          </div>
+        </div>
+
+        <div id="error-box" hidden>
+          <div id="error-message" class="error-message"></div>
+          <div id="error-actions" class="error-actions"></div>
+        </div>
+        
+      </section>
+    </main>
+
+    <!-- SLIDE-OVER MODALS -->
+    <div id="modal-overlay" class="modal-overlay hidden"></div>
+
+    <!-- Notes Modal -->
+    <div id="modal-transcript" class="modal-panel slide-out">
+      <div class="modal-header">
+        <h2>内容检查</h2>
+        <button class="close-modal icon-btn" data-target="modal-transcript">✕</button>
+      </div>
+      <div class="modal-body">
+        <div id="normalized-transcript-empty" class="empty-state">暂无内容</div>
+        <div id="normalized-transcript-panel" hidden>
+          <div class="working-notes-summary-block">
+            <h3>逐字稿概况</h3>
+            <div id="normalized-transcript-stats"></div>
+          </div>
+          <div class="working-notes-sections-block">
+            <h3>整理后的逐字稿</h3>
+            <div id="normalized-transcript-preview"></div>
+          </div>
+          <div class="working-notes-sections-block">
+            <h3>逐字稿片段</h3>
+            <div id="normalized-transcript-segments"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Notes Modal -->
+    <div id="modal-notes" class="modal-panel slide-out">
+      <div class="modal-header">
+        <h2>内容要点</h2>
+        <button class="close-modal icon-btn" data-target="modal-notes">✕</button>
+      </div>
+      <div class="modal-body">
+        <div id="working-notes-empty" class="empty-state">暂无内容</div>
+        <div id="working-notes-panel" hidden>
+          <div class="working-notes-summary-block">
+            <h3>本期摘要</h3>
+            <ul id="working-notes-summary"></ul>
+          </div>
+          <div class="working-notes-sections-block">
+            <h3>章节草案</h3>
+            <div id="working-notes-sections"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Draft Modal -->
+    <div id="modal-draft" class="modal-panel slide-out">
+      <div class="modal-header">
+        <h2>电子书草稿</h2>
+        <button class="close-modal icon-btn" data-target="modal-draft">✕</button>
+      </div>
+      <div class="modal-body">
+        <div id="booklet-draft-empty" class="empty-state">暂无内容</div>
+        <div id="booklet-draft-panel" hidden>
+          <h3 id="booklet-draft-title"></h3>
+          <div id="booklet-draft-sections"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Process Detail Modal -->
+    <div id="modal-process" class="modal-panel slide-out">
+      <div class="modal-header">
+        <h2 id="process-modal-title">生成过程</h2>
+        <button class="close-modal icon-btn" data-target="modal-process">✕</button>
+      </div>
+      <div class="modal-body">
+        <div id="process-content"></div>
+      </div>
+    </div>
+
+    <!-- History Modal -->
+    <div id="modal-history" class="modal-panel slide-out">
+      <div class="modal-header">
+        <h2>历史记录</h2>
+        <button class="close-modal icon-btn" data-target="modal-history">✕</button>
+      </div>
+      <div class="modal-body">
+        <div id="history-empty" class="empty-state">暂无历史记录</div>
+        <div id="history-list"></div>
+      </div>
+    </div>
+
+    <!-- Prompt Viewer Modal -->
+    <div id="modal-prompts" class="modal-panel slide-out">
+      <div class="modal-header">
+        <h2>当前 Prompt（只读）</h2>
+        <button class="close-modal icon-btn" data-target="modal-prompts">✕</button>
+      </div>
+      <div class="modal-body" style="display: flex; flex-direction: column; gap: 16px;">
+        <p class="micro-hint">这里显示当前 repo 内置的提示词。侧边栏里不再支持手动修改；若要更新，请直接修改 <code>extension/sidepanel/prompts.js</code>。</p>
+        
+        <details class="details-card" open>
+          <summary>Working Notes</summary>
+          <div class="details-body" style="padding: 12px; display: grid; gap: 8px;">
+            <label>System Prompt<textarea id="prompt-wn-system" readonly style="min-height: 80px; font-size: 12px;"></textarea></label>
+            <label>User Prompt Template<textarea id="prompt-wn-user" readonly style="min-height: 200px; font-size: 12px; font-family: monospace;"></textarea></label>
+          </div>
+        </details>
+
+        <details class="details-card">
+          <summary>Booklet Draft</summary>
+          <div class="details-body" style="padding: 12px; display: grid; gap: 8px;">
+            <label>System Prompt<textarea id="prompt-draft-system" readonly style="min-height: 80px; font-size: 12px;"></textarea></label>
+            <label>User Prompt Template<textarea id="prompt-draft-user" readonly style="min-height: 200px; font-size: 12px; font-family: monospace;"></textarea></label>
+          </div>
+        </details>
+      </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div id="modal-settings" class="modal-panel slide-out">
+      <div class="modal-header">
+        <h2>生成设置</h2>
+        <button class="close-modal icon-btn" data-target="modal-settings">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="grid">
+          <label>
+            运行模式
+            <select id="launch-mode">
+              <option value="local">本地模式（高级）</option>
+              <option id="launch-mode-hosted-beta" value="hosted_beta">托管模式（推荐）</option>
+            </select>
+          </label>
+          <label id="beta-backend-url-row">
+            托管后端地址
+            <input id="beta-backend-url" type="url" placeholder="http://localhost:8080" />
+          </label>
+          <label id="llm-base-url-row" hidden>
+            模型接口地址
+            <input id="llm-base-url" type="url" placeholder="https://openrouter.ai/api/v1" />
+          </label>
+          <label id="llm-model-row">
+            模型名称
+            <input id="llm-model" type="text" placeholder="google/gemini-3-flash-preview" />
+          </label>
+          <label id="llm-api-key-row">
+            API Key
+            <input id="llm-api-key" type="password" placeholder="填入你自己的 key" />
+          </label>
+        </div>
+
+        <details id="llm-advanced-settings" class="details-card" style="margin-top: 16px;" hidden>
+          <summary>高级参数</summary>
+          <div class="details-body grid">
+            <label>
+              温度
+              <input id="llm-temperature" type="number" step="0.1" min="0" max="2" placeholder="0.2" />
+              <span class="micro-hint">控制输出的随机性（0.0最确定，2.0最发散）。</span>
+            </label>
+            <label>
+              推理强度
+              <select id="llm-reasoning-effort">
+                <option value="none">none</option>
+                <option value="minimal">minimal</option>
+                <option value="low">low</option>
+                <option value="medium" selected>medium</option>
+                <option value="high">high</option>
+                <option value="xhigh">xhigh</option>
+              </select>
+              <span class="micro-hint">OpenRouter 推理强度。默认 medium，更稳妥；越高通常越贵也越慢。</span>
+            </label>
+          </div>
+        </details>
+
+        <div class="actions" style="margin-top: 16px;">
+          <button id="save-settings" type="button">保存设置</button>
+        </div>
+        <p id="settings-mode-hint" class="feedback">托管模式下，你只需要填写后端地址；本地模式适合自己管理模型和 API Key。</p>
+        <p id="settings-feedback" class="feedback" aria-live="polite"></p>
+      </div>
+    </div>
+
+    <script src="./sidepanel.js" type="module"></script>
+  </body>
+</html>

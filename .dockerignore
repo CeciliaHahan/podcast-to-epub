@@ -1,0 +1,9 @@
+.git
+.gitignore
+.codex
+node_modules
+backend/node_modules
+dist
+.DS_Store
+backend/.dev-artifacts
+extension/sidepanel/config.local.js

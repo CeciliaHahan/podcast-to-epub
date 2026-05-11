@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>小宇宙电子书转换器</title>
+    <link rel="stylesheet" href="./popup.css" />
+  </head>
+  <body>
+    <main class="popup">
+      <header class="popup-header">
+        <div class="popup-brand" id="popup-brand">小宇宙电子书转换器</div>
+        <h1 id="popup-title">从哪里开始？</h1>
+      </header>
+
+      <section class="entry-card">
+        <h2 id="ready-title">我有逐字稿</h2>
+        <div class="entry-meta">
+          <span id="ready-meta-label" class="entry-meta-label">支持格式</span>
+          <span id="ready-meta-value" class="entry-meta-value">.txt</span>
+        </div>
+        <div id="ready-copy" class="entry-copy"></div>
+        <button id="ready-button" class="entry-button" data-entry-mode="transcript_ready" type="button">去粘贴逐字稿</button>
+      </section>
+
+      <section class="entry-card muted">
+        <h2 id="helper-title">我只有来源链接</h2>
+        <div class="entry-meta">
+          <span id="helper-meta-label" class="entry-meta-label">支持平台</span>
+          <span id="helper-meta-value" class="entry-meta-value">小宇宙</span>
+        </div>
+        <div id="helper-copy" class="entry-copy"></div>
+        <button id="helper-button" class="entry-button secondary" data-entry-mode="transcript_missing" type="button">去导入来源</button>
+      </section>
+    </main>
+    <script src="./popup.js" type="module"></script>
+  </body>
+</html>

@@ -1,0 +1,8 @@
+Host 00:00
+欢迎来到公开测试样本。
+
+发言人2 00:20
+这个样本混合了英文和中文 speaker label。
+
+Guest 00:40
+The point is to keep parser behavior reproducible without using real transcripts.
